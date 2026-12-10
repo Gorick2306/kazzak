@@ -2,7 +2,7 @@
 Theme Name: KAZZAK SHOW — Editorial Interactive
 Author: Gorick2306
 Description: Светлый красно-белый сайт артиста KAZZAK SHOW
-Version: 50.0
+Version: 60.0
 */
 
 @import url('https://googleapis.com');
@@ -14,7 +14,8 @@ Version: 50.0
     --red: #b91c1c;
     --red-dark: #7a0a16;
     --ink: #09090b;
-    --muted: #57534e;
+    --body-text: #1c1917;
+    --muted: #3f3a36;
     --border: #e5ded6;
 }
 
@@ -41,6 +42,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Manrope', sans-serif;
+    font-weight: 600;
     background-color: #fbf9f6;
     background-image:
         linear-gradient(135deg,
@@ -60,7 +62,7 @@ body {
 
 .strict-title, h1, h2 {
     font-family: 'Cinzel', serif;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.04em;
 }
 
@@ -102,7 +104,7 @@ body {
     color: var(--ink);
     text-decoration: none;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     transition: color 0.2s;
@@ -139,7 +141,7 @@ body {
     padding: 13px 24px;
     border-radius: 4px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     text-decoration: none;
@@ -186,7 +188,7 @@ body {
 }
 
 .btn-outline {
-    background: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.78);
     color: var(--ink);
     border-color: var(--ink);
 }
@@ -242,7 +244,6 @@ body {
     display: none;
 }
 
-/* === БАЗОВЫЕ СТИЛИ БАННЕРА (ДЛЯ ТЕЛЕФОНА: 440px И БЕЗ ЧЁРНОЙ ПОЛОСЫ СНИЗУ) === */
 .full-hero-banner {
     position: relative;
     width: 100%;
@@ -260,7 +261,6 @@ body {
     display: block;
 }
 
-/* === ТОЛЬКО ДЛЯ КОМПЬЮТЕРА (БОЛЬШАЯ ФОТОГРАФИЯ В ПОЛНЫЙ РОСТ И ТЁМНАЯ ПОЛОСА СНИЗУ) === */
 @media (min-width: 861px) {
     .full-hero-banner {
         height: 94vh;
@@ -272,7 +272,6 @@ body {
         object-position: 50% 6%;
     }
 }
-
 
 .full-hero-overlay {
     position: absolute;
@@ -286,10 +285,9 @@ body {
     pointer-events: none;
 }
 
-
 .banner-eyebrow {
     display: inline-block;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.18em;
@@ -310,7 +308,6 @@ body {
     text-shadow: 0 4px 24px rgba(0, 0, 0, 0.92);
 }
 
-
 .banner-slogan span {
     color: #f87171;
 }
@@ -324,13 +321,12 @@ body {
 }
 
 .hero-under-left p {
-    color: var(--ink);
+    color: var(--body-text);
     font-size: 18px;
     font-weight: 600;
     line-height: 1.55;
     margin-bottom: 24px;
 }
-
 
 .demo-player {
     background: var(--bg-white);
@@ -403,12 +399,13 @@ body {
 }
 
 .demo-chip {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 13px;
     border-radius: 4px;
     border: 1px solid var(--border);
     background: var(--bg-main);
+    color: var(--ink);
     cursor: pointer;
 }
 
@@ -417,7 +414,7 @@ body {
     color: #fff;
     border-color: var(--red);
 }
-/* === ГАЛЕРЕЯ АТМОСФЕРЫ ВЫСТУПЛЕНИЙ (ВЫРОВНЕННЫЕ ГОЛОВЫ И СИЛУЭТЫ) === */
+/* === ГАЛЕРЕЯ АТМОСФЕРЫ ВЫСТУПЛЕНИЙ === */
 .showcase-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -454,12 +451,13 @@ body {
 }
 
 .showcase-caption {
-    padding: 18px 22px;
+    padding: 20px 24px;
 }
 
 .showcase-caption strong {
     display: block;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 800;
     color: var(--ink);
 }
 
@@ -555,13 +553,15 @@ body {
 
 .video-caption strong {
     display: block;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 800;
     margin-bottom: 3px;
 }
 
 .video-caption span {
-    font-size: 12px;
-    opacity: 0.85;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.92;
 }
 
 .video-modal-sheet {
@@ -602,7 +602,7 @@ body {
     margin-bottom: 44px;
     padding: 12px 0 12px 20px;
     border-left: 4px solid var(--red);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 85%);
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 85%);
     border-radius: 0 8px 8px 0;
 }
 
@@ -615,7 +615,8 @@ body {
 }
 
 .section-head h2 {
-    font-size: clamp(24px, 3.1vw, 36px);
+    font-size: clamp(26px, 3.3vw, 38px);
+    font-weight: 800;
     line-height: 1.18;
     text-transform: uppercase;
     color: var(--ink);
@@ -623,10 +624,10 @@ body {
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-/* === АКЦЕНТНОЕ ОФОРМЛЕНИЕ ЗАГОЛОВКОВ ВНУТРЕННИХ СТРАНИЦ (H1) === */
 .section h1 {
     position: relative;
     font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
     line-height: 1.15;
     text-transform: uppercase;
     color: var(--ink);
@@ -654,6 +655,12 @@ body {
     margin-bottom: 14px;
 }
 
+.section p {
+    color: var(--body-text) !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.58;
+}
 
 .section-head p,
 .card-link p {
@@ -680,6 +687,18 @@ body {
     text-decoration: none;
     color: var(--ink);
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card p {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--body-text) !important;
+    line-height: 1.6;
+}
+
+.card-link h3 {
+    font-weight: 800;
+    color: var(--ink);
 }
 
 .card-link::after {
@@ -709,8 +728,10 @@ body {
     box-shadow: 0 14px 34px rgba(185, 28, 28, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.4);
 }
 
+.card-link:hover h3,
 .card-link:hover .eyebrow,
 .card-link:hover .card-cta,
+.card-link:active h3,
 .card-link:active .eyebrow,
 .card-link:active .card-cta {
     color: #ffffff !important;
@@ -722,7 +743,7 @@ body {
 }
 
 .card-cta {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -747,10 +768,11 @@ body {
 
 .calc-group label {
     display: block;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+    color: var(--ink);
     margin-bottom: 12px;
 }
 
@@ -761,12 +783,13 @@ body {
 }
 
 .calc-opt {
-    padding: 11px 16px;
+    padding: 12px 17px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--bg-main);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
+    color: var(--ink);
     cursor: pointer;
 }
 
@@ -785,7 +808,7 @@ body {
 
 .calc-total {
     font-family: 'Cinzel', serif;
-    font-size: 40px;
+    font-size: 42px;
     font-weight: 800;
     color: var(--red);
     margin: 6px 0 12px;
@@ -795,14 +818,14 @@ body {
 .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .faq-item {
     background: var(--bg-white);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 16px 20px;
+    padding: 18px 22px;
 }
 
 .faq-item[open] {
@@ -811,7 +834,9 @@ body {
 
 .faq-item summary {
     font-weight: 800;
-    font-size: 15px;
+    font-size: 18px;
+    line-height: 1.35;
+    color: var(--ink);
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -826,7 +851,7 @@ body {
 
 .faq-item summary::after {
     content: "+";
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 800;
     color: var(--red);
     flex-shrink: 0;
@@ -837,11 +862,13 @@ body {
 }
 
 .faq-item p {
-    margin-top: 12px;
-    padding-top: 12px;
+    margin-top: 14px;
+    padding-top: 14px;
     border-top: 1px solid var(--border);
-    font-size: 14px;
-    color: var(--muted);
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.6;
+    color: var(--body-text) !important;
 }
 /* === РЕПЕРТУАР, ПОИСК И СВОЯ ПЕСНЯ === */
 .rep-search-bar {
@@ -854,12 +881,14 @@ body {
 .rep-search-bar input {
     flex: 1;
     min-width: 220px;
-    padding: 12px 14px;
+    padding: 13px 15px;
     border-radius: 6px;
     border: 1.5px solid var(--ink);
     background: var(--bg-white);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .rep-search-bar input:focus {
@@ -875,19 +904,21 @@ body {
     background: var(--bg-white);
     border: 1px solid var(--border);
     border-radius: 6px;
-    padding: 12px 14px;
+    padding: 13px 15px;
     margin-bottom: 10px;
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .song-add {
-    padding: 6px 12px;
+    padding: 7px 13px;
     border-radius: 4px;
     border: 1px solid var(--ink);
     background: var(--bg-main);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    color: var(--ink);
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -920,12 +951,14 @@ body {
 .custom-song-form input {
     flex: 1;
     min-width: 220px;
-    padding: 13px 14px;
+    padding: 13px 15px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--bg-main);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .custom-song-form input:focus {
@@ -948,7 +981,8 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 700;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
@@ -978,9 +1012,10 @@ body {
     border: 1px solid var(--border);
     border-left: 3px solid var(--red);
     border-radius: 4px;
-    padding: 8px 12px;
-    font-size: 13px;
+    padding: 9px 12px;
+    font-size: 14px;
     font-weight: 700;
+    color: var(--ink);
 }
 
 .order-song-del {
@@ -1007,11 +1042,11 @@ body {
 }
 
 .field label {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--muted);
+    color: var(--ink);
 }
 
 .field input,
@@ -1023,7 +1058,8 @@ body {
     border: 1px solid var(--border);
     background: var(--bg-main);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 600;
     color: var(--ink);
 }
 
@@ -1091,10 +1127,10 @@ body {
     color: #ffffff;
     text-decoration: none;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    opacity: 0.92;
+    opacity: 0.95;
 }
 
 .footer-links a:hover {
@@ -1179,9 +1215,11 @@ body {
 
 .cal-month-title {
     font-family: 'Cinzel', serif;
-    font-size: 17px;
+    font-size: 18px;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+    color: var(--ink);
 }
 
 .cal-nav-btn {
@@ -1199,9 +1237,9 @@ body {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     text-align: center;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 800;
-    color: var(--muted);
+    color: var(--ink);
     margin-bottom: 6px;
 }
 
@@ -1217,8 +1255,9 @@ body {
     border-radius: 6px;
     padding: 11px 4px;
     text-align: center;
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink);
     cursor: pointer;
     transition: all 0.2s;
 }
@@ -1400,7 +1439,7 @@ body {
     color: var(--ink);
     text-decoration: none;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -1413,12 +1452,13 @@ body {
 
 .mobile-drawer-footer {
     font-size: 13px;
-    color: var(--muted);
+    font-weight: 600;
+    color: var(--body-text);
     padding-top: 16px;
     border-top: 1px solid var(--border);
 }
 
-/* === АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ И СМАРТФОНОВ (ЕДИНЫЙ ПЛАВНЫЙ ФОН) === */
+/* === АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ И СМАРТФОНОВ === */
 @media (max-width: 860px) {
     body {
         background-color: #fbf9f6;
@@ -1467,7 +1507,7 @@ body {
     .full-hero-overlay {
         display: none;
     }
-        .mobile-hero-slogan {
+    .mobile-hero-slogan {
         display: block;
         text-align: center;
         margin: 24px 0 18px;
@@ -1489,15 +1529,14 @@ body {
         text-align: left;
     }
     .hero-under-left p {
-        font-size: 15px;
-        font-weight: 600;
+        font-size: 15px !important;
+        font-weight: 600 !important;
         line-height: 1.5;
         text-align: left;
     }
     .hero-under-left div {
         justify-content: center;
     }
-
     .showcase-grid {
         grid-template-columns: 1fr;
     }
@@ -1511,7 +1550,7 @@ body {
     .section {
         padding: 56px 0;
     }
-        .section-head {
+    .section-head {
         padding: 10px 12px 10px 16px;
         margin-bottom: 28px;
     }
@@ -1519,12 +1558,22 @@ body {
         display: none;
     }
     .section-head h2 {
-        font-size: 22px;
+        font-size: 23px;
     }
     .section h1 {
-        font-size: 28px;
+        font-size: clamp(24px, 7.2vw, 29px) !important;
+        line-height: 1.2 !important;
+        overflow-wrap: break-word;
     }
-
+    .section p {
+        font-size: 15px !important;
+    }
+    .faq-item summary {
+        font-size: 16px;
+    }
+    .faq-item p {
+        font-size: 15px !important;
+    }
     .grid-3, .calc-box, .form-2col {
         grid-template-columns: 1fr;
     }
@@ -1536,7 +1585,7 @@ body {
     }
     .cal-day {
         padding: 9px 2px;
-        font-size: 12px;
+        font-size: 13px;
     }
     .footer-plate {
         padding-bottom: 180px;
@@ -1547,8 +1596,6 @@ body {
         text-align: center;
     }
 }
-   
-
 
 @media (max-width: 640px) {
     .global-player {

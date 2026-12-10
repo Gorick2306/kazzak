@@ -108,8 +108,10 @@
                     <label>2. Звуковое и световое оборудование</label>
                     <div class="calc-options">
                         <button type="button" class="calc-opt active" data-price="0" onclick="selectCalc(this, 'sound')">Аппаратура площадки</button>
-                        <button type="button" class="calc-opt" data-price="6000" onclick="selectCalc(this, 'sound')">Свой комплект звука (+6 000 ₽)</button>
-                        <button type="button" class="calc-opt" data-price="11000" onclick="selectCalc(this, 'sound')">Звук + Свет + DJ (+11 000 ₽)</button>
+                        <button type="button" class="calc-opt" data-price="6000" onclick="selectCalc(this, 'sound')">Свой комплект звука (+∞ ₽)</button>
+
+                        <button type="button" class="calc-opt" data-price="11000" onclick="selectCalc(this, 'sound')">Звук + Свет + DJ (+∞ ₽)</button>
+
                     </div>
                 </div>
 
@@ -117,14 +119,16 @@
                     <label>3. Дополнительный формат</label>
                     <div class="calc-options">
                         <button type="button" class="calc-opt active" data-price="0" onclick="selectCalc(this, 'extra')">Только вокал</button>
-                        <button type="button" class="calc-opt" data-price="12000" onclick="selectCalc(this, 'extra')">Вокал + Ведение интерактивов (+12 000 ₽)</button>
+                        <button type="button" class="calc-opt" data-price="12000" onclick="selectCalc(this, 'extra')">Вокал + Ведение интерактивов (+∞ ₽)</button>
+
                     </div>
                 </div>
             </div>
 
             <div class="calc-summary">
                 <span class="eyebrow">Итоговая смета</span>
-                <div class="calc-total" id="calc-total">15 000 ₽</div>
+                <div class="calc-total" id="calc-total">∞ ₽</div>
+
                 <p id="calc-desc" style="font-size:13px; color:var(--muted); margin-bottom:22px;">1 блок (45 мин) • Аппаратура площадки • Только вокал</p>
                 <a href="contacts.html" onclick="saveEstimate()" class="btn btn-red" style="width:100%;">Зафиксировать эту цену →</a>
             </div>
@@ -214,8 +218,8 @@ function renderCalcUI() {
         });
     });
 
-    const total = state.blocks.price + state.sound.price + state.extra.price;
-    const totalStr = total.toLocaleString('ru-RU') + ' ₽';
+        const totalStr = '∞ ₽';
+
     const descStr = state.blocks.label + ' • ' + state.sound.label + ' • ' + state.extra.label;
 
     document.getElementById('calc-total').innerText = totalStr;
