@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>KAZAKK SHOW — Официальный сайт артиста</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <title>KAZZAK SHOW — Официальный сайт артиста</title>
+    <link rel="stylesheet" href="style.css?v=40">
     <style>
         html, body {
             position: fixed;
@@ -45,7 +45,7 @@
 
     <div style="flex:1; min-width:0;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span style="font-size:10px; color:var(--red); font-weight:800; text-transform:uppercase;">KAZAKK SHOW</span>
+            <span style="font-size:10px; color:var(--red); font-weight:800; text-transform:uppercase;">KAZZAK SHOW</span>
             <span id="time-display" style="font-size:10px; color:var(--muted); font-weight:700;">0:00 / 0:00</span>
         </div>
         <strong id="demo-title" style="font-size:13px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Танцевальный поп-хит (Live)</strong>
@@ -66,6 +66,7 @@ const playlist = [
 
 let currentIndex = 0;
 let isFirstLoad = true;
+let restoredTime = 0;
 
 const audio = document.getElementById('real-audio');
 const gPlayer = document.getElementById('global-player');
@@ -74,11 +75,46 @@ const seekBar = document.getElementById('seek-bar');
 const timeDisplay = document.getElementById('time-display');
 const frame = document.getElementById('site-frame');
 
-if (window.name && window.name.endsWith('.html') && window.name !== 'home.html') {
-    frame.src = window.name;
+const savedPage = sessionStorage.getItem('kazzak_active_page') || window.name;
+if (savedPage && savedPage.endsWith('.html') && savedPage !== 'home.html') {
+    frame.src = savedPage;
 }
 
-audio.src = playlist[0].file;
+const savedPlayerState = JSON.parse(sessionStorage.getItem('kazzak_player_state') || 'null');
+if (savedPlayerState && typeof savedPlayerState.index === 'number') {
+    currentIndex = savedPlayerState.index;
+    restoredTime = savedPlayerState.time || 0;
+    isFirstLoad = false;
+    audio.src = playlist[currentIndex].file;
+    document.getElementById('demo-title').innerText = playlist[currentIndex].title;
+
+    audio.addEventListener('loadedmetadata', function onRestoreMeta() {
+        seekBar.max = Math.floor(audio.duration);
+        if (restoredTime > 0 && restoredTime < audio.duration) {
+            audio.currentTime = restoredTime;
+            seekBar.value = Math.floor(restoredTime);
+            timeDisplay.innerText = formatTime(restoredTime) + ' / ' + formatTime(audio.duration);
+        }
+        if (savedPlayerState.playing) {
+            audio.play().then(() => {
+                syncUI(true);
+            }).catch(() => {
+                syncUI(false);
+            });
+        }
+        audio.removeEventListener('loadedmetadata', onRestoreMeta);
+    });
+} else {
+    audio.src = playlist[0].file;
+}
+
+function savePlayerState() {
+    sessionStorage.setItem('kazzak_player_state', JSON.stringify({
+        index: currentIndex,
+        time: audio.currentTime || 0,
+        playing: !audio.paused
+    }));
+}
 
 function formatTime(sec) {
     if (isNaN(sec)) return '0:00';
@@ -100,6 +136,8 @@ function syncUI(playing) {
         btn.innerText = '▶';
         btn.style.paddingLeft = '3px';
     }
+
+    savePlayerState();
 
     if (frame.contentWindow) {
         frame.contentWindow.postMessage({
@@ -128,8 +166,12 @@ function loadAndPlay(index, useStartSec = true) {
 
 function toggleDemoPlay() {
     if (audio.paused) {
-        if (isFirstLoad) loadAndPlay(0, true);
-        else { audio.play(); syncUI(true); }
+        if (isFirstLoad) {
+            loadAndPlay(0, true);
+        } else {
+            audio.play();
+            syncUI(true);
+        }
     } else {
         audio.pause();
         syncUI(false);
@@ -139,17 +181,25 @@ function toggleDemoPlay() {
 function nextTrack() { loadAndPlay(currentIndex + 1, false); }
 function prevTrack() { loadAndPlay(currentIndex - 1, false); }
 function switchDemoByIndex(index) { loadAndPlay(index, true); }
-function seekAudio(val) { audio.currentTime = val; }
+function seekAudio(val) {
+    audio.currentTime = val;
+    savePlayerState();
+}
 
 audio.addEventListener('timeupdate', () => {
     if (!isNaN(audio.duration)) {
         seekBar.max = Math.floor(audio.duration);
         seekBar.value = Math.floor(audio.currentTime);
         timeDisplay.innerText = formatTime(audio.currentTime) + ' / ' + formatTime(audio.duration);
+        savePlayerState();
     }
 });
 
 audio.addEventListener('ended', () => nextTrack());
+
+window.addEventListener('beforeunload', () => {
+    savePlayerState();
+});
 
 frame.addEventListener('load', () => {
     syncUI(!audio.paused);
@@ -165,11 +215,12 @@ frame.addEventListener('load', () => {
                 if (!href || href.startsWith('http') || href.startsWith('#')) return;
                 ev.preventDefault();
                 const currentFile = frame.contentWindow.location.pathname.split('/').pop();
-                const targetFile = href.split('?')[0];
+                const targetFile = href.split('?');
                 if (currentFile === targetFile) {
                     doc.body.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
                     window.name = targetFile;
+                    sessionStorage.setItem('kazzak_active_page', targetFile);
                     frame.contentWindow.location.replace(href);
                 }
             });
@@ -187,8 +238,10 @@ window.addEventListener('message', function(e) {
     }
     if (e.data.type === 'page' && e.data.name) {
         window.name = e.data.name;
+        sessionStorage.setItem('kazzak_active_page', e.data.name);
     }
 });
+
 let touchStartY = 0;
 frame.addEventListener('load', () => {
     try {
@@ -205,6 +258,7 @@ frame.addEventListener('load', () => {
             if (touchStartY > 0 && e.changedTouches.length === 1) {
                 const pullDist = e.changedTouches[0].clientY - touchStartY;
                 if (pullDist > 110 && getScroll() <= 2) {
+                    savePlayerState();
                     window.location.reload();
                 }
             }
@@ -212,8 +266,6 @@ frame.addEventListener('load', () => {
         }, { passive: true });
     } catch (err) {}
 });
-
-
 </script>
 
 </body>

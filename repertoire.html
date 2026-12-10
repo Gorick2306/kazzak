@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Репертуар — KAZAKK SHOW</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <title>Репертуар — KAZZAK SHOW</title>
+    <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
             <a href="home.html" class="nav-link">Главная</a>
             <a href="programs.html" class="nav-link">Программы и смета</a>
         </nav>
-        <a href="home.html" class="center-brand">KAZAKK <span>SHOW</span></a>
+        <a href="home.html" class="center-brand">KAZZAK <span>SHOW</span></a>
         <div class="nav-right">
             <a href="repertoire.html" class="nav-link">Репертуар</a>
             <a href="contacts.html" class="btn btn-red">Проверить дату</a>
@@ -26,7 +26,7 @@
 <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
     <div class="mobile-drawer-head">
-        <span class="center-brand" style="padding:0; font-size:22px;">KAZAKK <span>SHOW</span></span>
+        <span class="center-brand" style="padding:0; font-size:22px;">KAZZAK <span>SHOW</span></span>
         <button type="button" class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Закрыть меню">✕</button>
     </div>
     <nav class="mobile-drawer-links">
@@ -43,20 +43,14 @@
 
 <section class="section">
     <div class="container">
-        <div class="hero-grid" style="align-items: center; margin-bottom: 40px;">
-            <div>
-                <span class="eyebrow">Конструктор программы</span>
-                <h1 style="font-size: 46px; margin-bottom: 14px;">Соберите плейлист вашего вечера</h1>
-                <p style="color: var(--muted); max-width: 560px; margin-bottom: 22px;">Нажмите «+ В мой вечер» напротив любимых песен — они сохранятся в вашу подборку и автоматически прикрепятся при бронировании даты.</p>
+        <div style="margin-bottom: 40px; max-width: 720px;">
+            <span class="eyebrow">Конструктор программы</span>
+            <h1 style="font-size: 46px; margin-bottom: 14px;">Соберите плейлист вашего вечера</h1>
+            <p style="color: var(--muted); max-width: 620px; margin-bottom: 22px;">Нажмите «+ В мой вечер» напротив любимых песен — они сохранятся в вашу подборку и автоматически прикрепятся при бронировании даты.</p>
 
-                <div class="rep-search-bar">
-                    <input type="text" id="song-search-input" placeholder="Поиск по названию песни или артисту..." oninput="filterSongs()">
-                    <button type="button" class="btn btn-outline" onclick="clearAllSongs()" style="padding: 11px 16px; font-size: 12px;">Очистить список</button>
-                </div>
-            </div>
-
-            <div class="blend-photo-box">
-                <img src="images/artist-5.jpg" alt="Живой вокал и работа с залом KAZAKK SHOW">
+            <div class="rep-search-bar" style="max-width: 620px;">
+                <input type="text" id="song-search-input" placeholder="Поиск по названию песни или артисту..." oninput="filterSongs()">
+                <button type="button" class="btn btn-outline" onclick="clearAllSongs()" style="padding: 11px 16px; font-size: 12px;">Очистить список</button>
             </div>
         </div>
 
@@ -85,6 +79,7 @@
                 <div class="song-row"><span>Bryan Adams — Everything I Do</span><button type="button" class="song-add" data-song="Bryan Adams — Everything I Do" onclick="toggleSong(this)">+ В мой вечер</button></div>
             </div>
         </div>
+
         <div class="custom-song-box">
             <div>
                 <span class="eyebrow" style="margin-bottom:6px;">Индивидуальное пожелание</span>
@@ -98,7 +93,6 @@
         </div>
     </div>
 </section>
-
 <div class="playlist-bar" id="playlist-bar">
     <span>Выбрано песен в программу вечера: <strong id="playlist-count">0</strong></span>
     <a href="contacts.html" class="btn btn-red" style="padding: 9px 18px;">Передать в заявку →</a>
@@ -115,9 +109,9 @@
                 <a href="contacts.html">Календарь дат</a>
             </div>
         </div>
-        <div class="footer-giant-title">KAZAKK SHOW</div>
+        <div class="footer-giant-title">KAZZAK SHOW</div>
         <div style="display:flex; justify-content:space-between; font-size:13px; opacity:0.85; flex-wrap:wrap; gap:10px;">
-            <span>© 2026 KAZAKK SHOW</span>
+            <span>© 2026 KAZZAK SHOW</span>
             <span>Бронирование дат • +7 (900) 000-00-00</span>
         </div>
     </div>

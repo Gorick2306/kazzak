@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KAZAKK SHOW — Главная</title>
-    <link rel="stylesheet" href="style.css?v=30">
+    <title>KAZZAK SHOW — Главная</title>
+    <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
             <a href="home.html" class="nav-link">Главная</a>
             <a href="programs.html" class="nav-link">Программы и смета</a>
         </nav>
-        <a href="home.html" class="center-brand">KAZAKK <span>SHOW</span></a>
+        <a href="home.html" class="center-brand">KAZZAK <span>SHOW</span></a>
         <div class="nav-right">
             <a href="repertoire.html" class="nav-link">Репертуар</a>
             <a href="contacts.html" class="btn btn-red">Проверить дату</a>
@@ -26,7 +26,7 @@
 <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
 <aside class="mobile-drawer" id="mobile-drawer">
     <div class="mobile-drawer-head">
-        <span class="center-brand" style="padding:0; font-size:22px;">KAZAKK <span>SHOW</span></span>
+        <span class="center-brand" style="padding:0; font-size:22px;">KAZZAK <span>SHOW</span></span>
         <button type="button" class="mobile-drawer-close" onclick="closeMobileDrawer()" aria-label="Закрыть меню">✕</button>
     </div>
     <nav class="mobile-drawer-links">
@@ -41,18 +41,34 @@
     </div>
 </aside>
 
-<section class="hero">
-    <div class="container hero-grid">
-        <div>
+<section class="hero-full">
+    <div class="full-hero-banner">
+        <img src="images/artist-1.jpg" alt="KAZZAK SHOW — Живой вокал на мероприятии">
+
+        <div class="full-hero-overlay">
+            <div class="container">
+                <span class="banner-eyebrow">Живой вокал • Корпоративы • Частные события</span>
+                <h1 class="banner-slogan">Голос, который <span>создаёт атмосферу</span> вашего вечера</h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="mobile-hero-slogan">
             <span class="eyebrow">Живой вокал • Корпоративы • Частные события</span>
             <h1>Голос, который <span>создаёт атмосферу</span> вашего вечера</h1>
-            <p>Профессиональный исполнитель на корпоратив, юбилей или свадьбу. Сильный живой вокал, свой комплект звука и индивидуальный плейлист под гостей.</p>
-            <div style="display:flex; gap:14px; flex-wrap:wrap;">
-                <a href="programs.html" class="btn btn-red">Рассчитать смету →</a>
-                <button type="button" onclick="document.getElementById('kp-modal').classList.add('open')" class="btn btn-outline">Презентация артиста (PDF)</button>
+        </div>
+
+        <div class="hero-under-bar">
+            <div class="hero-under-left">
+                <p>Профессиональный исполнитель на корпоратив, юбилей или свадьбу. Сильный живой вокал, свой комплект звука и индивидуальный плейлист под гостей.</p>
+                <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                    <a href="programs.html" class="btn btn-red">Рассчитать смету →</a>
+                    <button type="button" onclick="document.getElementById('kp-modal').classList.add('open')" class="btn btn-outline">Презентация артиста (PDF)</button>
+                </div>
             </div>
 
-            <div class="demo-player" id="demo-player">
+            <div class="demo-player" id="demo-player" style="margin-top: 0; max-width: none;">
                 <div class="player-top">
                     <button type="button" class="play-circle" id="play-btn-hero" onclick="window.parent.postMessage({type:'toggle'}, '*')">▶</button>
                     <div style="flex:1;">
@@ -70,13 +86,11 @@
                 </div>
             </div>
         </div>
-
-        <div class="collage">
-            <img class="collage-main" src="images/artist-1.jpg" alt="Вокалист KAZAKK SHOW на сцене">
-            <img class="collage-sub" src="images/artist-2.jpg" alt="Выступление KAZAKK SHOW на корпоративе">
-        </div>
     </div>
 </section>
+
+
+
 <section class="section">
     <div class="container">
         <div class="section-head">
@@ -115,39 +129,64 @@
         </div>
 
         <div class="grid-3">
-            <div class="video-card" onclick="openShowVideo('video/show-1.mp4', 'Танцевальный отрыв на корпоративе (Live)')">
-                <img src="images/video-cover-1.jpg" alt="Танцевальный отрыв на корпоративе KAZAKK SHOW">
+            <div class="video-card" onclick="openShowVideo('video/kazzak-stage-live-1.mp4', 'Концертный лайв на большой сцене (Live)', 61, 88)">
+                <img src="images/kazzak-video-stage-1.jpg" alt="Концертный лайв на большой сцене KAZZAK SHOW">
                 <div class="video-overlay">
-                    <span class="video-badge">01 / Корпоратив</span>
+                    <span class="video-badge">01 / Концерт</span>
                     <div class="video-play-icon">▶</div>
                     <div class="video-caption">
-                        <strong>Танцевальный отрыв (Live)</strong>
-                        <span>Драйв с первых минут • 0:35</span>
+                        <strong>Концертный лайв на сцене</strong>
+                        <span>Мощная подача и живой звук • 0:27</span>
                     </div>
                 </div>
             </div>
 
-            <div class="video-card" onclick="openShowVideo('video/show-2.mp4', 'Хиты 90-х и 2000-х — поёт весь зал')">
-                <img src="images/video-cover-2.jpg" alt="Хиты 90-х и 2000-х KAZAKK SHOW">
+            <div class="video-card" onclick="openShowVideo('video/kazzak-boat-live-2.mp4', 'Вечеринка на теплоходе — танцует вся палуба', 0, 0)">
+                <img src="images/kazzak-video-boat-2.jpg" alt="Выступление KAZZAK SHOW на теплоходе">
                 <div class="video-overlay">
-                    <span class="video-badge">02 / Юбилей</span>
+                    <span class="video-badge">02 / Теплоход</span>
                     <div class="video-play-icon">▶</div>
                     <div class="video-caption">
-                        <strong>Хиты 90-х — поёт весь зал</strong>
-                        <span>Живой контакт с гостями • 0:42</span>
+                        <strong>Вечеринка на теплоходе</strong>
+                        <span>Живой вокал и драйв на палубе • 0:36</span>
                     </div>
                 </div>
             </div>
 
-            <div class="video-card" onclick="openShowVideo('video/show-3.mp4', 'Лирика и первый танец на свадьбе')">
-                <img src="images/video-cover-3.jpg" alt="Лирика и первый танец на свадьбе KAZAKK SHOW">
+            <div class="video-card" onclick="openShowVideo('video/kazzak-restaurant-live-3.mp4', 'Уютный вечер и живой вокал в ресторане', 0, 0)">
+                <img src="images/kazzak-video-restaurant-3.jpg" alt="Выступление KAZZAK SHOW в ресторане">
                 <div class="video-overlay">
-                    <span class="video-badge">03 / Свадьба</span>
+                    <span class="video-badge">03 / Ресторан</span>
                     <div class="video-play-icon">▶</div>
                     <div class="video-caption">
-                        <strong>Лирика и первый танец</strong>
-                        <span>Атмосфера вечера • 0:30</span>
+                        <strong>Живой вокал в ресторане</strong>
+                        <span>Душевная атмосфера и хиты • 0:30</span>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section" style="padding-top: 20px;">
+    <div class="container">
+        <div class="section-head">
+            <h2>Атмосфера и подача артиста</h2>
+        </div>
+
+        <div class="showcase-grid">
+            <div class="showcase-card">
+                <img src="images/artist-2.jpg" alt="Выступление KAZZAK SHOW на корпоративе">
+                <div class="showcase-caption">
+                    <span class="eyebrow" style="margin-bottom:4px;">Живой контакт</span>
+                    <strong>Работа с залом и танцполом на 100%</strong>
+                </div>
+            </div>
+
+            <div class="showcase-card">
+                <img src="images/kazzak-club-portrait.jpg" alt="Артист KAZZAK SHOW в банкетном зале">
+                <div class="showcase-caption">
+                    <span class="eyebrow" style="margin-bottom:4px;">Индивидуальный подход</span>
+                    <strong>Программа под формат и гостей вашего праздника</strong>
                 </div>
             </div>
         </div>
@@ -164,7 +203,7 @@
             <div class="card">
                 <div>
                     <span class="eyebrow">Корпоратив • 85 гостей</span>
-                    <p style="font-size:14px; color:var(--ink); margin-bottom:18px;">«Приглашали KAZAKK SHOW на годовой корпоратив компании. С первой же песни на танцпол вышли даже те, кто обычно сидит за столом. Свой звук привезли и настроили за 40 минут до сбора гостей!»</p>
+                    <p style="font-size:14px; color:var(--ink); margin-bottom:18px;">«Приглашали KAZZAK SHOW на годовой корпоратив компании. С первой же песни на танцпол вышли даже те, кто обычно сидит за столом. Свой звук привезли и настроили за 40 минут до сбора гостей!»</p>
                 </div>
                 <div style="border-top:1px solid var(--border); padding-top:12px; font-size:13px;">
                     <strong>Елена Соколова</strong><br>
@@ -196,6 +235,7 @@
         </div>
     </div>
 </section>
+
 <div class="playlist-bar" id="playlist-bar">
     <span>Выбрано песен в программу вечера: <strong id="playlist-count">0</strong></span>
     <a href="contacts.html" class="btn btn-red" style="padding: 9px 18px;">Передать в заявку →</a>
@@ -205,7 +245,7 @@
     <div class="kp-sheet">
         <button type="button" onclick="document.getElementById('kp-modal').classList.remove('open')" style="position:absolute; top:16px; right:18px; background:none; border:none; font-size:22px; cursor:pointer;">✕</button>
         <span class="eyebrow">Коммерческое предложение • Сезон 2026</span>
-        <h2 style="font-size: 32px; margin-bottom: 12px;">KAZAKK SHOW — Живой вокал</h2>
+        <h2 style="font-size: 32px; margin-bottom: 12px;">KAZZAK SHOW — Живой вокал</h2>
         <p style="color: var(--muted); font-size: 14px; margin-bottom: 18px;">Профессиональное музыкальное оформление корпоративных и частных мероприятий. Работаем по договору, возможна оплата по расчётному счёту (самозанятый / ИП).</p>
         <div style="background: var(--bg-soft); padding: 16px; border-radius: 6px; font-size: 14px; margin-bottom: 20px;">
             <strong>Включено в программу:</strong><br>
@@ -221,7 +261,7 @@
 <div class="kp-modal" id="video-modal" onclick="if(event.target===this) closeShowVideo()">
     <div class="video-modal-sheet">
         <div class="video-modal-head">
-            <strong id="video-modal-title" style="font-size:15px;">Выступление KAZAKK SHOW</strong>
+            <strong id="video-modal-title" style="font-size:15px;">Выступление KAZZAK SHOW</strong>
             <button type="button" onclick="closeShowVideo()" class="video-modal-close">✕</button>
         </div>
         <video id="show-video-player" controls playsinline style="width:100%; max-height:72vh; background:#000; border-radius:6px; display:block;"></video>
@@ -239,9 +279,9 @@
                 <a href="contacts.html">Календарь дат</a>
             </div>
         </div>
-        <div class="footer-giant-title">KAZAKK SHOW</div>
+        <div class="footer-giant-title">KAZZAK SHOW</div>
         <div style="display:flex; justify-content:space-between; font-size:13px; opacity:0.85; flex-wrap:wrap; gap:10px;">
-            <span>© 2026 KAZAKK SHOW</span>
+            <span>© 2026 KAZZAK SHOW</span>
             <span>Бронирование дат • +7 (900) 000-00-00</span>
         </div>
     </div>
@@ -260,19 +300,47 @@ function closeMobileDrawer() {
     document.getElementById('mobile-drawer-overlay').classList.remove('open');
 }
 
-function openShowVideo(src, title) {
+let activeVideoStopHandler = null;
+
+function openShowVideo(src, title, startSec = 0, endSec = 0) {
     window.parent.postMessage({type:'pause'}, '*');
     const modal = document.getElementById('video-modal');
     const vid = document.getElementById('show-video-player');
     document.getElementById('video-modal-title').innerText = title;
+
+    if (activeVideoStopHandler) {
+        vid.removeEventListener('timeupdate', activeVideoStopHandler);
+        activeVideoStopHandler = null;
+    }
+
     vid.src = src;
     modal.classList.add('open');
-    vid.play().catch(function() {});
+
+    vid.onloadedmetadata = function() {
+        if (startSec > 0 && startSec < vid.duration) {
+            vid.currentTime = startSec;
+        }
+        vid.play().catch(function() {});
+    };
+
+    if (endSec > 0) {
+        activeVideoStopHandler = function() {
+            if (vid.currentTime >= endSec) {
+                vid.pause();
+                vid.currentTime = startSec;
+            }
+        };
+        vid.addEventListener('timeupdate', activeVideoStopHandler);
+    }
 }
 
 function closeShowVideo() {
     const modal = document.getElementById('video-modal');
     const vid = document.getElementById('show-video-player');
+    if (activeVideoStopHandler) {
+        vid.removeEventListener('timeupdate', activeVideoStopHandler);
+        activeVideoStopHandler = null;
+    }
     vid.pause();
     vid.src = '';
     modal.classList.remove('open');
