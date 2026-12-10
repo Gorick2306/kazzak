@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KAZZAK SHOW — Главная</title>
-    <link rel="stylesheet" href="style.css?v=40">
+    <link rel="stylesheet" href="style.css?v=60">
 </head>
 <body>
 
@@ -88,8 +88,6 @@
         </div>
     </div>
 </section>
-
-
 
 <section class="section">
     <div class="container">
@@ -175,7 +173,7 @@
 
         <div class="showcase-grid">
             <div class="showcase-card">
-                <img src="images/artist-2.jpg" alt="Выступление KAZZAK SHOW на корпоративе">
+                <img src="images/kazzak-openair-live.jpg" alt="Выступление KAZZAK SHOW на открытой сцене">
                 <div class="showcase-caption">
                     <span class="eyebrow" style="margin-bottom:4px;">Живой контакт</span>
                     <strong>Работа с залом и танцполом на 100%</strong>
@@ -252,8 +250,7 @@
             • Живой вокал (от 1 до 3 блоков по 45 минут)<br>
             • Более 120 хитов (поп, 90-е/2000-е, рок, лаунж)<br>
             • Собственный комплект звука и радиомикрофоны<br>
-                        • Стоимость: ∞ ₽ (индивидуальный расчёт под мероприятие)
-
+            • Стоимость: ∞ ₽ (индивидуальный расчёт под мероприятие)
         </div>
         <button type="button" onclick="window.print()" class="btn btn-red" style="width:100%;">Сохранить в PDF / Распечатать для директора</button>
     </div>
@@ -305,6 +302,7 @@ let activeVideoStopHandler = null;
 
 function openShowVideo(src, title, startSec = 0, endSec = 0) {
     window.parent.postMessage({type:'pause'}, '*');
+    window.parent.postMessage({type:'hide-player'}, '*');
     const modal = document.getElementById('video-modal');
     const vid = document.getElementById('show-video-player');
     document.getElementById('video-modal-title').innerText = title;
@@ -345,6 +343,7 @@ function closeShowVideo() {
     vid.pause();
     vid.src = '';
     modal.classList.remove('open');
+    window.parent.postMessage({type:'show-player'}, '*');
 }
 
 const saved = JSON.parse(localStorage.getItem('artist_playlist') || '[]');
@@ -354,7 +353,7 @@ if (saved.length > 0) {
 }
 
 window.addEventListener('message', function(e) {
-    if (!e.data || e.data.type !== 'sync') return;
+    if (!e.data || !e.data.type) return;
     const heroBox = document.getElementById('demo-player');
     const heroBtn = document.getElementById('play-btn-hero');
     const heroTitle = document.getElementById('demo-title-hero');

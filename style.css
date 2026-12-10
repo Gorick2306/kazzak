@@ -1171,6 +1171,34 @@ body {
     gap: 12px;
     box-shadow: 0 14px 36px rgba(9, 9, 11, 0.22);
 }
+.player-close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d62424 0%, #991515 100%);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.45);
+    z-index: 10;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.player-close-btn:hover,
+.player-close-btn:active {
+    transform: scale(1.12);
+    background: #b91c1c;
+}
+
 
 .player-nav-btn {
     background: var(--bg-soft);

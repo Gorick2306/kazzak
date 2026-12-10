@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>KAZZAK SHOW — Официальный сайт артиста</title>
-    <link rel="stylesheet" href="style.css?v=40">
+    <link rel="stylesheet" href="style.css?v=60">
     <style>
         html, body {
             position: fixed;
@@ -37,6 +37,7 @@
 <iframe id="site-frame" src="home.html"></iframe>
 
 <div class="global-player" id="global-player">
+    <button type="button" class="player-close-btn" onclick="closeGlobalPlayer()" title="Скрыть плеер">✕</button>
     <audio id="real-audio" preload="metadata"></audio>
     
     <button type="button" class="player-nav-btn" onclick="prevTrack()" title="Предыдущий трек">◀❚</button>
@@ -149,7 +150,16 @@ function syncUI(playing) {
     }
 }
 
+function closeGlobalPlayer() {
+    if (!audio.paused) {
+        audio.pause();
+        syncUI(false);
+    }
+    gPlayer.style.display = 'none';
+}
+
 function loadAndPlay(index, useStartSec = true) {
+    gPlayer.style.display = 'flex';
     currentIndex = (index + playlist.length) % playlist.length;
     const track = playlist[currentIndex];
     audio.src = track.file;
@@ -165,6 +175,7 @@ function loadAndPlay(index, useStartSec = true) {
 }
 
 function toggleDemoPlay() {
+    gPlayer.style.display = 'flex';
     if (audio.paused) {
         if (isFirstLoad) {
             loadAndPlay(0, true);
@@ -215,7 +226,7 @@ frame.addEventListener('load', () => {
                 if (!href || href.startsWith('http') || href.startsWith('#')) return;
                 ev.preventDefault();
                 const currentFile = frame.contentWindow.location.pathname.split('/').pop();
-                const targetFile = href.split('?');
+                const targetFile = href.split('?')[0];
                 if (currentFile === targetFile) {
                     doc.body.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
@@ -235,6 +246,12 @@ window.addEventListener('message', function(e) {
     if (e.data.type === 'pause' && !audio.paused) {
         audio.pause();
         syncUI(false);
+    }
+    if (e.data.type === 'hide-player') {
+        gPlayer.style.display = 'none';
+    }
+    if (e.data.type === 'show-player') {
+        gPlayer.style.display = 'flex';
     }
     if (e.data.type === 'page' && e.data.name) {
         window.name = e.data.name;
